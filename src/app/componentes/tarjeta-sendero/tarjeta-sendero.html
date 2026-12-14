@@ -1,0 +1,14 @@
+@let s = sendero();
+<article class="tarjeta">
+  <h3>{{ s.nombre }}</h3>
+  <p>{{ s.region }} · {{ s.distanciaKm }} km</p>
+  @switch (s.dificultad) {
+    @case ('baja') { <span class="chip baja">Baja</span> }
+    @case ('media') { <span class="chip media">Media</span> }
+    @case ('alta') { <span class="chip alta">Alta</span> }
+    @default never;
+  }
+  <button type="button" (click)="alternar()" [attr.aria-pressed]="esFavorito()">
+    {{ esFavorito() ? '★ En favoritos' : '☆ Guardar' }}
+  </button>
+</article>

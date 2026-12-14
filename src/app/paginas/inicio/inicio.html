@@ -1,0 +1,13 @@
+<h2>Senderos destacados</h2>
+<p>Tienes {{ favoritos().length }} en favoritos.</p>
+<section class="rejilla">
+  @for (s of senderos; track s.id) {
+    <app-tarjeta-sendero
+      [sendero]="s"
+      [esFavorito]="favoritos().includes(s.id)"
+      (favorito)="alternar($event)"
+    />
+  } @empty {
+    <p>Aún no hay senderos.</p>
+  }
+</section>

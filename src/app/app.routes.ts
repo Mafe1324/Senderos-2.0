@@ -7,6 +7,8 @@ import { Acerca } from './paginas/acerca/acerca';
 import { GuiaSeguridad } from './paginas/guia-seguridad/guia-seguridad';
 import { DetalleSendero } from './paginas/detalle-sendero/detalle-sendero';
 import { Resumen } from './paginas/detalle-sendero/resumen/resumen';
+import { Login } from './paginas/login/login';
+import { sesionGuard } from './guardas/sesion-guard';
 import { PorRegion } from './paginas/por-region/por-region';
 
 export const routes: Routes = [
@@ -37,8 +39,13 @@ export const routes: Routes = [
   { path: 'favoritos', component: MisFavoritos, title: 'Mis favoritos' },
   { path: 'acerca', component: Acerca, title: 'Acerca del club' },
   { path: 'guia', component: GuiaSeguridad, title: 'Guía de seguridad' },
-  // Toda la zona de guías llega en un archivo aparte.
-  { path: 'admin', loadChildren: () => import('./admin/admin.routes') },
+  { path: 'login', component: Login, title: 'Acceso para guías' },
+  // Toda la zona de guías llega en un archivo aparte, y solo con sesión.
+  {
+    path: 'admin',
+    canActivate: [sesionGuard],
+    loadChildren: () => import('./admin/admin.routes'),
+  },
   { path: 'inicio', redirectTo: '', pathMatch: 'full' },
   { path: 'club', redirectTo: 'acerca', pathMatch: 'full' },
   { path: 'ayuda', redirectTo: 'guia', pathMatch: 'full' },

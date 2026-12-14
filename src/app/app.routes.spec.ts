@@ -3,12 +3,10 @@ import { Title } from '@angular/platform-browser';
 import { Router, provideRouter, withComponentInputBinding } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { routes } from './app.routes';
+import { Sesion } from './servicios/sesion';
 
 // Navega como lo haría la persona y devuelve la página que aparece en el outlet.
 async function abrir(url: string): Promise<HTMLElement> {
-  TestBed.configureTestingModule({
-    providers: [provideRouter(routes, withComponentInputBinding())],
-  });
   const harness = await RouterTestingHarness.create();
   await harness.navigateByUrl(url);
   return harness.routeNativeElement as HTMLElement;
@@ -19,6 +17,12 @@ async function visitar(url: string): Promise<string> {
 }
 
 describe('Rutas de Senderos', () => {
+  beforeEach(() => {
+    TestBed.configureTestingModule({
+      providers: [provideRouter(routes, withComponentInputBinding())],
+    });
+  });
+
   it('/ muestra Inicio', async () => {
     expect(await visitar('/')).toContain('Senderos destacados');
   });
@@ -62,7 +66,8 @@ describe('Rutas de Senderos', () => {
     expect(TestBed.inject(Title).getTitle()).toBe('Fotos del sendero');
   });
 
-  it('/admin carga el panel de guías de forma diferida', async () => {
+  it('/admin carga el panel de guías de forma diferida (con sesión)', async () => {
+    TestBed.inject(Sesion).iniciar('Lucía');
     expect(await visitar('/admin')).toContain('Panel de guías');
   });
 

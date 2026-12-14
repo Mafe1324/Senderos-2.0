@@ -11,3 +11,13 @@
     <p>Aún no hay senderos.</p>
   }
 </section>
+
+<h2>Refugios</h2>
+<p>Reservas pedidas: {{ reservas() }}</p>
+<section class="rejilla">
+  @for (r of refugios; track r.id) {
+    <app-tarjeta-refugio [refugio]="r" (reservar)="reservar($event)" />
+  } @empty {
+    <p>Aún no hay refugios.</p>
+  }
+</section>

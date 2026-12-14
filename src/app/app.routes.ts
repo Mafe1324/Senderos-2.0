@@ -13,6 +13,8 @@ import { favoritosGuard } from './guardas/favoritos-guard';
 import { betaGuard } from './guardas/beta-guard';
 import { Mapa3d } from './paginas/mapa3d/mapa3d';
 import { senderoResolver } from './resolvers/sendero-resolver';
+import { Planear } from './paginas/detalle-sendero/planear/planear';
+import { cambiosGuard } from './guardas/cambios-guard';
 import { PorRegion } from './paginas/por-region/por-region';
 
 export const routes: Routes = [
@@ -28,6 +30,8 @@ export const routes: Routes = [
     children: [
       { path: '', redirectTo: 'resumen', pathMatch: 'full' },
       { path: 'resumen', component: Resumen },
+      // canDeactivate: pregunta antes de salir si hay cambios sin guardar.
+      { path: 'planear', component: Planear, canDeactivate: [cambiosGuard] },
       // Diferidas: el archivo se descarga solo al abrir la pestaña.
       { path: 'mapa', loadComponent: () => import('./paginas/detalle-sendero/mapa/mapa') },
       {

@@ -40,6 +40,11 @@ describe('Rutas de Senderos', () => {
     expect(pagina.querySelectorAll('app-tarjeta-sendero').length).toBe(1);
   });
 
+  it('/regiones/valle-verde muestra 2 tarjetas', async () => {
+    const pagina = await abrir('/regiones/valle-verde');
+    expect(pagina.querySelectorAll('app-tarjeta-sendero').length).toBe(2);
+  });
+
   it('/favoritos muestra Mis favoritos', async () => {
     expect(await visitar('/favoritos')).toContain('Mis favoritos');
   });

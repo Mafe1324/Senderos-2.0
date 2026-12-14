@@ -29,6 +29,11 @@ describe('TarjetaSendero', () => {
     expect(enlace?.getAttribute('href')).toBe('/senderos/canon-viento');
   });
 
+  it('la región enlaza a su página', () => {
+    const enlace = (fixture.nativeElement as HTMLElement).querySelector('a.region');
+    expect(enlace?.getAttribute('href')).toBe('/regiones/sierra-roja');
+  });
+
   it('emite el id al pulsar el botón', () => {
     let emitido = '';
     fixture.componentInstance.favorito.subscribe((id) => (emitido = id));

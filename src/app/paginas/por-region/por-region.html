@@ -1,0 +1,8 @@
+<h2>Senderos en «{{ region() }}»</h2>
+<section class="rejilla">
+  @for (s of visibles(); track s.id) {
+    <app-tarjeta-sendero [sendero]="s" />
+  } @empty {
+    <p>No conocemos senderos en esa región.</p>
+  }
+</section>

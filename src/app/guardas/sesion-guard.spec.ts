@@ -3,11 +3,12 @@ import { Router, provideRouter, withComponentInputBinding } from '@angular/route
 import { RouterTestingHarness } from '@angular/router/testing';
 import { routes } from '../app.routes';
 import { Sesion } from '../servicios/sesion';
+import { proveerServidorFalso } from '../pruebas/servidor-falso';
 
 describe('sesionGuard', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
-      providers: [provideRouter(routes, withComponentInputBinding())],
+      providers: [provideRouter(routes, withComponentInputBinding()), proveerServidorFalso()],
     });
   });
 

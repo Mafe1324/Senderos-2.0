@@ -3,10 +3,11 @@ import { provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { routes } from '../app.routes';
 import { Config } from '../servicios/config';
+import { proveerServidorFalso } from '../pruebas/servidor-falso';
 
 describe('betaGuard', () => {
   beforeEach(() => {
-    TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
+    TestBed.configureTestingModule({ providers: [provideRouter(routes), proveerServidorFalso()] });
   });
 
   it('sin beta, /mapa-3d cae en la página no encontrada', async () => {

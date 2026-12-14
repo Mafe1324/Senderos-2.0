@@ -1,5 +1,5 @@
-import { Component, computed, inject, input } from '@angular/core';
-import { Catalogo } from '../../../servicios/catalogo';
+import { Component, input } from '@angular/core';
+import { Sendero } from '../../../modelos/sendero';
 
 @Component({
   selector: 'app-mapa',
@@ -8,7 +8,6 @@ import { Catalogo } from '../../../servicios/catalogo';
   styleUrl: './mapa.css',
 })
 export default class Mapa {
-  readonly id = input.required<string>();
-  private readonly catalogo = inject(Catalogo);
-  protected readonly sendero = computed(() => this.catalogo.buscar(this.id()));
+  // Heredado del resolver del detalle.
+  readonly sendero = input.required<Sendero>();
 }

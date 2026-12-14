@@ -2,13 +2,14 @@ import { TestBed } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
 import { App } from './app';
 import { routes } from './app.routes';
+import { proveerServidorFalso } from './pruebas/servidor-falso';
 
 describe('App', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [App],
       // La prueba necesita el router, igual que la app.
-      providers: [provideRouter(routes)],
+      providers: [provideRouter(routes), proveerServidorFalso()],
     }).compileComponents();
   });
 

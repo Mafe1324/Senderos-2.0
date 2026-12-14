@@ -3,11 +3,12 @@ import { Router, provideRouter, withComponentInputBinding } from '@angular/route
 import { RouterTestingHarness } from '@angular/router/testing';
 import { routes } from '../app.routes';
 import { Favoritos } from '../servicios/favoritos';
+import { proveerServidorFalso } from '../pruebas/servidor-falso';
 
 describe('favoritosGuard', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
-      providers: [provideRouter(routes, withComponentInputBinding())],
+      providers: [provideRouter(routes, withComponentInputBinding()), proveerServidorFalso()],
     });
   });
 
@@ -24,6 +25,7 @@ describe('favoritosGuard', () => {
     TestBed.inject(Favoritos).alternar('laguna-condor');
     const harness = await RouterTestingHarness.create();
     await harness.navigateByUrl('/favoritos');
+    await harness.fixture.whenStable(); // espera los datos del catálogo
     expect(TestBed.inject(Router).url).toBe('/favoritos');
     expect(harness.routeNativeElement?.textContent).toContain('Laguna del Cóndor');
   });

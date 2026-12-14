@@ -1,12 +1,13 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { PorRegion } from './por-region';
+import { proveerServidorFalso } from '../../pruebas/servidor-falso';
 
 describe('PorRegion', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [PorRegion],
-      providers: [provideRouter([])],
+      providers: [provideRouter([]), proveerServidorFalso()],
     }).compileComponents();
   });
 

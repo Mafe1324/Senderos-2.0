@@ -1,5 +1,5 @@
-import { Component, computed, inject, input } from '@angular/core';
-import { Catalogo } from '../../../servicios/catalogo';
+import { Component, computed, input } from '@angular/core';
+import { Sendero } from '../../../modelos/sendero';
 
 interface Foto {
   src: string;
@@ -23,13 +23,11 @@ function marcador(texto: string): string {
   styleUrl: './fotos.css',
 })
 export default class Fotos {
-  // id heredado del detalle.
-  readonly id = input.required<string>();
-  private readonly catalogo = inject(Catalogo);
-  protected readonly sendero = computed(() => this.catalogo.buscar(this.id()));
+  // Heredado del resolver del detalle.
+  readonly sendero = input.required<Sendero>();
 
   protected readonly fotos = computed<Foto[]>(() => {
-    const nombre = this.sendero()?.nombre ?? this.id();
+    const nombre = this.sendero().nombre;
     return [
       { src: marcador('Inicio'), alt: `Inicio del sendero ${nombre}` },
       { src: marcador('Mitad del camino'), alt: `Mitad del camino en ${nombre}` },

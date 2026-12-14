@@ -1,7 +1,7 @@
 <header class="cabecera">
   <h1>{{ titulo() }}</h1>
   <p>Rutas de montaña para caminar sin perderse</p>
-  <p class="conteo">{{ total }} senderos · {{ totalRefugios }} refugios</p>
+  <p class="conteo">{{ catalogo.total() }} senderos · {{ totalRefugios }} refugios</p>
   <nav aria-label="Principal">
     <a routerLink="/" routerLinkActive="activo" [routerLinkActiveOptions]="{ exact: true }">Inicio</a>
     <a routerLink="/senderos" routerLinkActive="activo">Senderos</a>

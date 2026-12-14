@@ -2,12 +2,13 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { ListaSenderos } from './lista-senderos';
 import { Catalogo } from '../../servicios/catalogo';
+import { proveerServidorFalso } from '../../pruebas/servidor-falso';
 
 describe('ListaSenderos', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [ListaSenderos],
-      providers: [provideRouter([])],
+      providers: [provideRouter([]), proveerServidorFalso()],
     }).compileComponents();
   });
 

@@ -12,6 +12,7 @@ import { sesionGuard } from './guardas/sesion-guard';
 import { favoritosGuard } from './guardas/favoritos-guard';
 import { betaGuard } from './guardas/beta-guard';
 import { Mapa3d } from './paginas/mapa3d/mapa3d';
+import { senderoResolver } from './resolvers/sendero-resolver';
 import { PorRegion } from './paginas/por-region/por-region';
 
 export const routes: Routes = [
@@ -21,6 +22,8 @@ export const routes: Routes = [
     path: 'senderos/:id',
     component: DetalleSendero,
     title: 'Detalle del sendero',
+    // La clave «sendero» será el nombre del input en el detalle (y en sus hijas).
+    resolve: { sendero: senderoResolver },
     // Las hijas se pintan en el <router-outlet /> del detalle.
     children: [
       { path: '', redirectTo: 'resumen', pathMatch: 'full' },

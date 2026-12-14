@@ -1,4 +1,4 @@
-<h3>Fotos de {{ sendero()?.nombre ?? id() }}</h3>
+<h3>Fotos de {{ sendero().nombre }}</h3>
 <div class="galeria">
   @for (f of fotos(); track f.alt) {
     <figure>

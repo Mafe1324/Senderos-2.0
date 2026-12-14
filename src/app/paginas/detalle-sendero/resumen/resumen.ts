@@ -1,5 +1,5 @@
-import { Component, computed, inject, input } from '@angular/core';
-import { Catalogo } from '../../../servicios/catalogo';
+import { Component, input } from '@angular/core';
+import { Sendero } from '../../../modelos/sendero';
 
 @Component({
   selector: 'app-resumen',
@@ -8,8 +8,6 @@ import { Catalogo } from '../../../servicios/catalogo';
   styleUrl: './resumen.css',
 })
 export class Resumen {
-  // id heredado: la hija recibe el :id del padre como input.
-  readonly id = input.required<string>();
-  private readonly catalogo = inject(Catalogo);
-  protected readonly sendero = computed(() => this.catalogo.buscar(this.id()));
+  // Heredado: el dato del resolver del padre también llega a las hijas.
+  readonly sendero = input.required<Sendero>();
 }

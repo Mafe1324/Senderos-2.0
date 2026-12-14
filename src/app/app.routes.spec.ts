@@ -5,11 +5,14 @@ import { RouterTestingHarness } from '@angular/router/testing';
 import { routes } from './app.routes';
 import { Sesion } from './servicios/sesion';
 import { Favoritos } from './servicios/favoritos';
+import { proveerServidorFalso } from './pruebas/servidor-falso';
 
 // Navega como lo haría la persona y devuelve la página que aparece en el outlet.
 async function abrir(url: string): Promise<HTMLElement> {
   const harness = await RouterTestingHarness.create();
   await harness.navigateByUrl(url);
+  // Espera a que lleguen los datos HTTP que pide la página.
+  await harness.fixture.whenStable();
   return harness.routeNativeElement as HTMLElement;
 }
 
@@ -20,7 +23,7 @@ async function visitar(url: string): Promise<string> {
 describe('Rutas de Senderos', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
-      providers: [provideRouter(routes, withComponentInputBinding())],
+      providers: [provideRouter(routes, withComponentInputBinding()), proveerServidorFalso()],
     });
   });
 
@@ -72,8 +75,9 @@ describe('Rutas de Senderos', () => {
     expect(await visitar('/admin')).toContain('Panel de guías');
   });
 
-  it('un :id desconocido avisa sin romper la página', async () => {
-    expect(await visitar('/senderos/volcan')).toContain('No encontramos el sendero «volcan»');
+  it('un :id desconocido termina en la página no encontrada (resolver)', async () => {
+    expect(await visitar('/senderos/volcan')).toContain('Este sendero no existe');
+    expect(TestBed.inject(Router).url).toBe('/no-encontrada');
   });
 
   it('filtra la lista con ?dificultad=baja', async () => {

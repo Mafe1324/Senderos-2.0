@@ -28,6 +28,14 @@ describe('Rutas de Senderos', () => {
     expect(await visitar('/inicio')).toContain('Senderos destacados');
   });
 
+  it('/acerca muestra la página del club', async () => {
+    expect(await visitar('/acerca')).toContain('Acerca del club');
+  });
+
+  it('/club redirige a /acerca', async () => {
+    expect(await visitar('/club')).toContain('Acerca del club');
+  });
+
   it('una URL desconocida muestra la 404', async () => {
     expect(await visitar('/no-existe')).toContain('Este sendero no existe');
   });

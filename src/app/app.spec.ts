@@ -22,7 +22,7 @@ describe('App', () => {
     await fixture.whenStable();
     const html = fixture.nativeElement as HTMLElement;
     expect(html.querySelector('h1')?.textContent).toContain('Senderos');
-    expect(html.querySelectorAll('nav a').length).toBe(3);
+    expect(html.querySelectorAll('nav a').length).toBe(4);
   });
 
   it('cuenta senderos y refugios en la cabecera', async () => {

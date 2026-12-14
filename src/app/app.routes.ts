@@ -3,12 +3,15 @@ import { Inicio } from './paginas/inicio/inicio';
 import { ListaSenderos } from './paginas/lista-senderos/lista-senderos';
 import { MisFavoritos } from './paginas/mis-favoritos/mis-favoritos';
 import { NoEncontrada } from './paginas/no-encontrada/no-encontrada';
+import { Acerca } from './paginas/acerca/acerca';
 
 export const routes: Routes = [
   { path: '', component: Inicio, title: 'Senderos · Inicio' },
   { path: 'senderos', component: ListaSenderos, title: 'Todos los senderos' },
   { path: 'favoritos', component: MisFavoritos, title: 'Mis favoritos' },
+  { path: 'acerca', component: Acerca, title: 'Acerca del club' },
   { path: 'inicio', redirectTo: '', pathMatch: 'full' },
+  { path: 'club', redirectTo: 'acerca', pathMatch: 'full' },
   // El comodín siempre al final: la primera ruta que coincide gana.
   { path: '**', component: NoEncontrada, title: 'Página no encontrada' },
 ];

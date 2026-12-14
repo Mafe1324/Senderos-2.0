@@ -1,4 +1,5 @@
 import { TestBed } from '@angular/core/testing';
+import { Title } from '@angular/platform-browser';
 import { Router, provideRouter, withComponentInputBinding } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { routes } from './app.routes';
@@ -53,6 +54,12 @@ describe('Rutas de Senderos', () => {
       a.getAttribute('href'),
     );
     expect(hrefs).toContain('/senderos/canon-viento/mapa');
+  });
+
+  it('carga la pestaña Fotos de forma diferida, con su título', async () => {
+    const pagina = await abrir('/senderos/laguna-condor/fotos');
+    expect(pagina.querySelector('h3')?.textContent).toContain('Fotos de Laguna del Cóndor');
+    expect(TestBed.inject(Title).getTitle()).toBe('Fotos del sendero');
   });
 
   it('/admin carga el panel de guías de forma diferida', async () => {

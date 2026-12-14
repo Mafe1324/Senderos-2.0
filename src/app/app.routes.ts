@@ -23,6 +23,11 @@ export const routes: Routes = [
       // Diferidas: el archivo se descarga solo al abrir la pestaña.
       { path: 'mapa', loadComponent: () => import('./paginas/detalle-sendero/mapa/mapa') },
       {
+        path: 'fotos',
+        title: 'Fotos del sendero',
+        loadComponent: () => import('./paginas/detalle-sendero/fotos/fotos'),
+      },
+      {
         path: 'opiniones',
         loadComponent: () => import('./paginas/detalle-sendero/opiniones/opiniones'),
       },

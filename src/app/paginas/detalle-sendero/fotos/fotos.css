@@ -1,0 +1,17 @@
+.galeria {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+figure {
+  margin: 0;
+}
+
+img {
+  border-radius: 8px;
+}
+
+figcaption {
+  font-size: 0.8rem;
+}

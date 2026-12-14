@@ -1,9 +1,10 @@
 import { Component, input, output } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { Refugio } from '../../modelos/refugio';
 
 @Component({
   selector: 'app-tarjeta-refugio',
-  imports: [],
+  imports: [RouterLink],
   templateUrl: './tarjeta-refugio.html',
   styleUrl: './tarjeta-refugio.css',
 })

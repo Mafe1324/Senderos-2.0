@@ -160,6 +160,12 @@ describe('Rutas de Senderos', () => {
     expect(TestBed.inject(Title).getTitle()).toBe('Refugios de montaña');
   });
 
+  it('/refugios/:id abre la pestaña Información por defecto', async () => {
+    const pagina = await abrir('/refugios/refugio-roca-alta');
+    expect(TestBed.inject(Router).url).toBe('/refugios/refugio-roca-alta/info');
+    expect(pagina.textContent).toContain('Capacidad: 12 personas · Con agua');
+  });
+
   it('una URL desconocida muestra la 404', async () => {
     expect(await visitar('/no-existe')).toContain('Este sendero no existe');
   });

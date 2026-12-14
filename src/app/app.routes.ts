@@ -15,6 +15,9 @@ import { Mapa3d } from './paginas/mapa3d/mapa3d';
 import { senderoResolver } from './resolvers/sendero-resolver';
 import { cambiosGuard } from './guardas/cambios-guard';
 import { ListaRefugios } from './paginas/lista-refugios/lista-refugios';
+import { DetalleRefugio } from './paginas/detalle-refugio/detalle-refugio';
+import { InfoRefugio } from './paginas/detalle-refugio/info-refugio/info-refugio';
+import { refugioResolver } from './resolvers/refugio-resolver';
 import { PorRegion } from './paginas/por-region/por-region';
 
 export const routes: Routes = [
@@ -53,6 +56,16 @@ export const routes: Routes = [
   },
   { path: 'regiones/:region', component: PorRegion, title: 'Senderos por región' },
   { path: 'refugios', component: ListaRefugios, title: 'Refugios de montaña' },
+  {
+    path: 'refugios/:id',
+    component: DetalleRefugio,
+    title: 'Detalle del refugio',
+    resolve: { refugio: refugioResolver },
+    children: [
+      { path: '', redirectTo: 'info', pathMatch: 'full' },
+      { path: 'info', component: InfoRefugio },
+    ],
+  },
   {
     path: 'favoritos',
     component: MisFavoritos,

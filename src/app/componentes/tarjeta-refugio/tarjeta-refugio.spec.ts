@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { TarjetaRefugio } from './tarjeta-refugio';
 import { REFUGIOS } from '../../datos/refugios';
 
@@ -8,6 +9,7 @@ describe('TarjetaRefugio', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [TarjetaRefugio],
+      providers: [provideRouter([])],
     }).compileComponents();
     fixture = TestBed.createComponent(TarjetaRefugio);
   });

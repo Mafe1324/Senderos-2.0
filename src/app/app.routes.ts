@@ -13,7 +13,6 @@ import { favoritosGuard } from './guardas/favoritos-guard';
 import { betaGuard } from './guardas/beta-guard';
 import { Mapa3d } from './paginas/mapa3d/mapa3d';
 import { senderoResolver } from './resolvers/sendero-resolver';
-import { Planear } from './paginas/detalle-sendero/planear/planear';
 import { cambiosGuard } from './guardas/cambios-guard';
 import { Contacto } from './paginas/contacto/contacto';
 import { PorRegion } from './paginas/por-region/por-region';
@@ -32,7 +31,13 @@ export const routes: Routes = [
       { path: '', redirectTo: 'resumen', pathMatch: 'full' },
       { path: 'resumen', component: Resumen },
       // canDeactivate: pregunta antes de salir si hay cambios sin guardar.
-      { path: 'planear', component: Planear, canDeactivate: [cambiosGuard] },
+      {
+        path: 'planear',
+        // Diferida: Planear usa export con nombre, por eso se elige la clase con .then().
+        loadComponent: () =>
+          import('./paginas/detalle-sendero/planear/planear').then((m) => m.Planear),
+        canDeactivate: [cambiosGuard],
+      },
       // Diferidas: el archivo se descarga solo al abrir la pestaña.
       { path: 'mapa', loadComponent: () => import('./paginas/detalle-sendero/mapa/mapa') },
       {

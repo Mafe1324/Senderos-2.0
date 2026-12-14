@@ -3,6 +3,26 @@
   text-align: center;
 }
 
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+
+nav a {
+  padding: 0.25rem 0.5rem;
+  border-radius: 6px;
+}
+
+.activo {
+  background: #1f6f3a;
+  color: #fff;
+}
+
+main {
+  padding: 1rem;
+}
+
 .pie {
   background: #f1f5f0;
   text-align: center;

@@ -8,5 +8,7 @@ import { RouterOutlet } from '@angular/router';
   templateUrl: './app.html',
 })
 export class App {
-  protected readonly title = signal('senderos');
+  protected readonly titulo = signal('Senderos');
+  protected readonly club = signal('Club de Montaña Cumbre');
+  protected readonly anio = signal(2026);
 }

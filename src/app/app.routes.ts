@@ -10,6 +10,8 @@ import { Resumen } from './paginas/detalle-sendero/resumen/resumen';
 import { Login } from './paginas/login/login';
 import { sesionGuard } from './guardas/sesion-guard';
 import { favoritosGuard } from './guardas/favoritos-guard';
+import { betaGuard } from './guardas/beta-guard';
+import { Mapa3d } from './paginas/mapa3d/mapa3d';
 import { PorRegion } from './paginas/por-region/por-region';
 
 export const routes: Routes = [
@@ -52,6 +54,8 @@ export const routes: Routes = [
     canActivate: [sesionGuard],
     loadChildren: () => import('./admin/admin.routes'),
   },
+  // Función beta: sin la beta activa, la ruta "no existe" y se llega a la 404.
+  { path: 'mapa-3d', component: Mapa3d, title: 'Mapa en 3D (beta)', canMatch: [betaGuard] },
   { path: 'inicio', redirectTo: '', pathMatch: 'full' },
   { path: 'club', redirectTo: 'acerca', pathMatch: 'full' },
   { path: 'ayuda', redirectTo: 'guia', pathMatch: 'full' },

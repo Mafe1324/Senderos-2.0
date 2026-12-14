@@ -1,6 +1,15 @@
 <h3>Opiniones sobre «{{ id() }}»</h3>
-<ul>
-  @for (o of opiniones; track $index) {
-    <li><b>{{ o.autor }}:</b> {{ o.texto }}</li>
-  }
-</ul>
+@if (opiniones.isLoading()) {
+  <p role="status">Cargando opiniones…</p>
+} @else if (opiniones.error()) {
+  <p>Aún no hay opiniones de este sendero.</p>
+  <!-- Práctica guiada: reintentar solo cuando hay error -->
+  <button type="button" (click)="opiniones.reload()">Reintentar</button>
+} @else {
+  <ul>
+    <!-- value() solo se lee en la rama sin error -->
+    @for (o of opiniones.value(); track $index) {
+      <li><b>{{ o.autor }}</b> ({{ o.estrellas }}★): {{ o.texto }}</li>
+    }
+  </ul>
+}

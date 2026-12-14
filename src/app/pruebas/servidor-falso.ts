@@ -8,11 +8,13 @@ import {
 } from '@angular/common/http';
 import { of, throwError } from 'rxjs';
 import { SENDEROS } from '../datos/senderos';
+import { OPINIONES } from '../datos/opiniones';
 
 // SOLO PARA PRUEBAS: responde como el servidor del club, sin red.
 // Las pruebas de páginas lo usan para tener datos sin repetir flush en cada una.
 export const RESPUESTAS_FALSAS: Record<string, unknown> = {
   '/datos/senderos.json': SENDEROS,
+  '/datos/opiniones/canon-viento.json': OPINIONES,
 };
 
 const servidorFalso: HttpInterceptorFn = (req) => {

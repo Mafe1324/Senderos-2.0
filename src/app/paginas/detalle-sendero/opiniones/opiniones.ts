@@ -1,5 +1,6 @@
 import { Component, input } from '@angular/core';
-import { OPINIONES } from '../../../datos/opiniones';
+import { httpResource } from '@angular/common/http';
+import { Opinion } from '../../../modelos/opinion';
 
 @Component({
   selector: 'app-opiniones',
@@ -9,5 +10,10 @@ import { OPINIONES } from '../../../datos/opiniones';
 // export default permite que la ruta devuelva import() directo.
 export default class Opiniones {
   readonly id = input.required<string>();
-  protected readonly opiniones = OPINIONES;
+
+  // La URL lee this.id(): si cambia el sendero, el recurso vuelve a pedir.
+  protected readonly opiniones = httpResource<Opinion[]>(
+    () => `/datos/opiniones/${this.id()}.json`,
+    { defaultValue: [] },
+  );
 }

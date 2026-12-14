@@ -43,6 +43,18 @@ describe('Rutas de Senderos', () => {
     );
   });
 
+  it('carga la pestaña Mapa de forma diferida', async () => {
+    expect(await visitar('/senderos/canon-viento/mapa')).toContain('Mapa de Cañón del Viento');
+  });
+
+  it('el enlace de la pestaña Mapa es relativo al detalle', async () => {
+    const pagina = await abrir('/senderos/canon-viento');
+    const hrefs = Array.from(pagina.querySelectorAll('.pestanas a')).map((a) =>
+      a.getAttribute('href'),
+    );
+    expect(hrefs).toContain('/senderos/canon-viento/mapa');
+  });
+
   it('/admin carga el panel de guías de forma diferida', async () => {
     expect(await visitar('/admin')).toContain('Panel de guías');
   });

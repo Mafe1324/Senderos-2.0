@@ -20,7 +20,8 @@ export const routes: Routes = [
     children: [
       { path: '', redirectTo: 'resumen', pathMatch: 'full' },
       { path: 'resumen', component: Resumen },
-      // Diferida: el archivo se descarga solo al abrir la pestaña.
+      // Diferidas: el archivo se descarga solo al abrir la pestaña.
+      { path: 'mapa', loadComponent: () => import('./paginas/detalle-sendero/mapa/mapa') },
       {
         path: 'opiniones',
         loadComponent: () => import('./paginas/detalle-sendero/opiniones/opiniones'),

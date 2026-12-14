@@ -13,3 +13,15 @@
     }
   </ul>
 }
+
+@if (nuevas().length > 0) {
+  <h4>Publicadas en esta visita</h4>
+  <ul class="nuevas">
+    @for (o of nuevas(); track $index) {
+      <li><b>{{ o.autor }}</b> ({{ o.estrellas }}★): {{ o.texto }}</li>
+    }
+  </ul>
+}
+
+<h4>Deja tu opinión</h4>
+<app-nueva-opinion (publicada)="agregar($event)" />

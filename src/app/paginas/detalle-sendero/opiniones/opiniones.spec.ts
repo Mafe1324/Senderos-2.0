@@ -39,6 +39,25 @@ describe('Opiniones', () => {
     expect(el.textContent).toContain('(5★)');
   });
 
+  it('una opinión publicada aparece en la lista de esta visita', async () => {
+    const fixture = await crear('canon-viento');
+    backend.expectOne('/datos/opiniones/canon-viento.json').flush(OPINIONES);
+    await fixture.whenStable();
+    const el = fixture.nativeElement as HTMLElement;
+    const escribir = (c: HTMLInputElement | HTMLTextAreaElement, v: string) => {
+      c.value = v;
+      c.dispatchEvent(new Event('input'));
+    };
+    const [autor, estrellas] = el.querySelectorAll('app-nueva-opinion input');
+    escribir(autor as HTMLInputElement, 'Ana');
+    escribir(el.querySelector('textarea')!, 'Muy buena señalización en todo el camino.');
+    escribir(estrellas as HTMLInputElement, '4');
+    await fixture.whenStable();
+    el.querySelector<HTMLButtonElement>('app-nueva-opinion button')?.click();
+    await fixture.whenStable();
+    expect(el.querySelector('.nuevas')?.textContent).toContain('Ana (4★)');
+  });
+
   it('sin archivo muestra un mensaje amable y «Reintentar» vuelve a pedir', async () => {
     const fixture = await crear('cascada-escondida');
     backend

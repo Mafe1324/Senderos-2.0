@@ -1,0 +1,8 @@
+@if (sendero(); as s) {
+  <h2>{{ s.nombre }}</h2>
+  <p>{{ s.descripcion }}</p>
+  <p>{{ s.distanciaKm }} km · {{ s.desnivelM }} m de desnivel</p>
+  <button type="button" (click)="volver()">Ver senderos parecidos</button>
+} @else {
+  <p>No encontramos el sendero «{{ id() }}».</p>
+}

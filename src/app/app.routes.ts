@@ -5,10 +5,12 @@ import { MisFavoritos } from './paginas/mis-favoritos/mis-favoritos';
 import { NoEncontrada } from './paginas/no-encontrada/no-encontrada';
 import { Acerca } from './paginas/acerca/acerca';
 import { GuiaSeguridad } from './paginas/guia-seguridad/guia-seguridad';
+import { DetalleSendero } from './paginas/detalle-sendero/detalle-sendero';
 
 export const routes: Routes = [
   { path: '', component: Inicio, title: 'Senderos · Inicio' },
   { path: 'senderos', component: ListaSenderos, title: 'Todos los senderos' },
+  { path: 'senderos/:id', component: DetalleSendero, title: 'Detalle del sendero' },
   { path: 'favoritos', component: MisFavoritos, title: 'Mis favoritos' },
   { path: 'acerca', component: Acerca, title: 'Acerca del club' },
   { path: 'guia', component: GuiaSeguridad, title: 'Guía de seguridad' },

@@ -1,14 +1,20 @@
 import { TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { routes } from './app.routes';
 
-// Navega como lo haría la persona y revisa qué página aparece en el outlet.
-async function visitar(url: string): Promise<string> {
-  TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
+// Navega como lo haría la persona y devuelve la página que aparece en el outlet.
+async function abrir(url: string): Promise<HTMLElement> {
+  TestBed.configureTestingModule({
+    providers: [provideRouter(routes, withComponentInputBinding())],
+  });
   const harness = await RouterTestingHarness.create();
   await harness.navigateByUrl(url);
-  return (harness.routeNativeElement as HTMLElement).textContent ?? '';
+  return harness.routeNativeElement as HTMLElement;
+}
+
+async function visitar(url: string): Promise<string> {
+  return (await abrir(url)).textContent ?? '';
 }
 
 describe('Rutas de Senderos', () => {
@@ -18,6 +24,20 @@ describe('Rutas de Senderos', () => {
 
   it('/senderos muestra la lista', async () => {
     expect(await visitar('/senderos')).toContain('Todos los senderos');
+  });
+
+  it('abre el detalle con el :id de la URL', async () => {
+    const pagina = await abrir('/senderos/canon-viento');
+    expect(pagina.querySelector('h2')?.textContent).toContain('Cañón del Viento');
+  });
+
+  it('un :id desconocido avisa sin romper la página', async () => {
+    expect(await visitar('/senderos/volcan')).toContain('No encontramos el sendero «volcan»');
+  });
+
+  it('filtra la lista con ?dificultad=baja', async () => {
+    const pagina = await abrir('/senderos?dificultad=baja');
+    expect(pagina.querySelectorAll('app-tarjeta-sendero').length).toBe(1);
   });
 
   it('/favoritos muestra Mis favoritos', async () => {

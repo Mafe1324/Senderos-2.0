@@ -1,6 +1,6 @@
 @let s = sendero();
 <article class="tarjeta">
-  <h3>{{ s.nombre }}</h3>
+  <h3><a [routerLink]="['/senderos', s.id]">{{ s.nombre }}</a></h3>
   <p>{{ s.region }} · {{ s.distanciaKm }} km</p>
   <app-insignia-distancia [km]="s.distanciaKm" />
   @switch (s.dificultad) {

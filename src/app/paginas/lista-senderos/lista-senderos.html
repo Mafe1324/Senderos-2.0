@@ -1,12 +1,18 @@
 <h2>Todos los senderos</h2>
+<nav aria-label="Filtrar por dificultad" class="filtros">
+  <a routerLink="/senderos">Todas</a>
+  @for (n of niveles; track n) {
+    <a routerLink="/senderos" [queryParams]="{ dificultad: n }">{{ n }}</a>
+  }
+</nav>
 <section class="rejilla">
-  @for (s of catalogo.todos(); track s.id) {
+  @for (s of visibles(); track s.id) {
     <app-tarjeta-sendero
       [sendero]="s"
       [esFavorito]="favoritos.esFavorito(s.id)"
       (favorito)="favoritos.alternar($event)"
     />
   } @empty {
-    <p>Aún no hay senderos.</p>
+    <p>No hay senderos con esa dificultad.</p>
   }
 </section>

@@ -1,8 +1,9 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { TarjetaSendero } from '../../componentes/tarjeta-sendero/tarjeta-sendero';
 import { TarjetaRefugio } from '../../componentes/tarjeta-refugio/tarjeta-refugio';
-import { SENDEROS } from '../../datos/senderos';
 import { REFUGIOS } from '../../datos/refugios';
+import { Catalogo } from '../../servicios/catalogo';
+import { Favoritos } from '../../servicios/favoritos';
 
 @Component({
   imports: [TarjetaSendero, TarjetaRefugio],
@@ -11,16 +12,10 @@ import { REFUGIOS } from '../../datos/refugios';
   templateUrl: './inicio.html',
 })
 export class Inicio {
-  protected readonly senderos = SENDEROS;
+  protected readonly catalogo = inject(Catalogo);
+  protected readonly favoritos = inject(Favoritos);
   protected readonly refugios = REFUGIOS;
-  protected readonly favoritos = signal<string[]>([]);
   protected readonly reservas = signal(0);
-
-  protected alternar(id: string): void {
-    this.favoritos.update((ids) =>
-      ids.includes(id) ? ids.filter((x) => x !== id) : [...ids, id],
-    );
-  }
 
   protected reservar(_id: string): void {
     this.reservas.update((n) => n + 1);

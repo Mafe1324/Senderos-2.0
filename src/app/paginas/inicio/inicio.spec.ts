@@ -30,7 +30,7 @@ describe('Inicio', () => {
     const el = fixture.nativeElement as HTMLElement;
     el.querySelector('button')?.click();
     await fixture.whenStable();
-    expect(el.textContent).toContain('Tienes 1 en favoritos.');
+    expect(el.textContent).toContain('Tienes 1 de 4 en favoritos.');
     expect(el.querySelector('button')?.textContent).toContain('★ En favoritos');
   });
 });

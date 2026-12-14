@@ -1,0 +1,40 @@
+<h2>Contacto</h2>
+<p>¿Quieres unirte al club o tienes una pregunta? Escríbenos.</p>
+
+@if (enviado()) {
+  <p role="status" class="exito">¡Gracias! Recibimos tu mensaje y te responderemos pronto.</p>
+}
+
+<form [formRoot]="contacto">
+  <label>
+    Nombre
+    <input [formField]="contacto.nombre" />
+  </label>
+  @if (contacto.nombre().touched() && contacto.nombre().invalid()) {
+    @for (e of contacto.nombre().errors(); track e.kind) {
+      <small class="error">{{ e.message }}</small>
+    }
+  }
+
+  <label>
+    Correo
+    <input type="email" [formField]="contacto.correo" />
+  </label>
+  @if (contacto.correo().touched() && contacto.correo().invalid()) {
+    @for (e of contacto.correo().errors(); track e.kind) {
+      <small class="error">{{ e.message }}</small>
+    }
+  }
+
+  <label>
+    Mensaje (20 a 500 caracteres)
+    <textarea rows="5" [formField]="contacto.mensaje"></textarea>
+  </label>
+  @if (contacto.mensaje().touched() && contacto.mensaje().invalid()) {
+    @for (e of contacto.mensaje().errors(); track e.kind) {
+      <small class="error">{{ e.message }}</small>
+    }
+  }
+
+  <button type="submit">Enviar mensaje</button>
+</form>

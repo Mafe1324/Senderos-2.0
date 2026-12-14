@@ -128,6 +128,32 @@ describe('Rutas de Senderos', () => {
     expect(await visitar('/ayuda')).toContain('Guía de seguridad');
   });
 
+  it('con cambios en Contacto, si la persona no confirma, se queda en la página', async () => {
+    const confirmar = vi.spyOn(window, 'confirm').mockReturnValue(false);
+    const harness = await RouterTestingHarness.create();
+    await harness.navigateByUrl('/contacto');
+    const input = harness.routeNativeElement!.querySelector('input') as HTMLInputElement;
+    input.value = 'Camilo';
+    input.dispatchEvent(new Event('input'));
+    await harness.navigateByUrl('/guia');
+    expect(confirmar).toHaveBeenCalled();
+    expect(TestBed.inject(Router).url).toBe('/contacto');
+    confirmar.mockRestore();
+  });
+
+  it('con cambios en Planear, el guard también pregunta', async () => {
+    const confirmar = vi.spyOn(window, 'confirm').mockReturnValue(false);
+    const harness = await RouterTestingHarness.create();
+    await harness.navigateByUrl('/senderos/canon-viento/planear');
+    const input = harness.routeNativeElement!.querySelector('input') as HTMLInputElement;
+    input.value = 'Lucía';
+    input.dispatchEvent(new Event('input'));
+    await harness.navigateByUrl('/senderos/canon-viento/resumen');
+    expect(confirmar).toHaveBeenCalled();
+    expect(TestBed.inject(Router).url).toBe('/senderos/canon-viento/planear');
+    confirmar.mockRestore();
+  });
+
   it('una URL desconocida muestra la 404', async () => {
     expect(await visitar('/no-existe')).toContain('Este sendero no existe');
   });

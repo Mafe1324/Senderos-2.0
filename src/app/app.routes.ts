@@ -15,6 +15,7 @@ import { Mapa3d } from './paginas/mapa3d/mapa3d';
 import { senderoResolver } from './resolvers/sendero-resolver';
 import { Planear } from './paginas/detalle-sendero/planear/planear';
 import { cambiosGuard } from './guardas/cambios-guard';
+import { Contacto } from './paginas/contacto/contacto';
 import { PorRegion } from './paginas/por-region/por-region';
 
 export const routes: Routes = [
@@ -54,6 +55,12 @@ export const routes: Routes = [
   },
   { path: 'acerca', component: Acerca, title: 'Acerca del club' },
   { path: 'guia', component: GuiaSeguridad, title: 'Guía de seguridad' },
+  {
+    path: 'contacto',
+    component: Contacto,
+    title: 'Contacto del club',
+    canDeactivate: [cambiosGuard], // el mismo guard genérico que Planear
+  },
   { path: 'login', component: Login, title: 'Acceso para guías' },
   // Toda la zona de guías llega en un archivo aparte, y solo con sesión.
   {

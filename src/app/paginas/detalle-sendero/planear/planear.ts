@@ -1,6 +1,7 @@
 import { Component, inject, input, signal } from '@angular/core';
 import { FormField, FormRoot, email, form, max, min, required } from '@angular/forms/signals';
 import { Salidas } from '../../../servicios/salidas';
+import { ConCambios } from '../../../guardas/cambios-guard';
 
 // Valores iniciales: textos vacíos (nunca null) y un número. Se reutilizan al reiniciar.
 const VACIO = { responsable: '', correo: '', personas: 1 };
@@ -11,7 +12,7 @@ const VACIO = { responsable: '', correo: '', personas: 1 };
   templateUrl: './planear.html',
   styleUrl: './planear.css',
 })
-export class Planear {
+export class Planear implements ConCambios {
   readonly id = input.required<string>();
   private readonly salidas = inject(Salidas);
   protected readonly enviado = signal(false);

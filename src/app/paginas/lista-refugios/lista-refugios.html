@@ -11,7 +11,7 @@
 } @else {
   <section class="rejilla">
     @for (r of visibles(); track r.id) {
-      <app-tarjeta-refugio [refugio]="r" />
+      <app-tarjeta-refugio [refugio]="r" (reservar)="irAReservar($event)" />
     } @empty {
       <p>No hay refugios con ese filtro.</p>
     }

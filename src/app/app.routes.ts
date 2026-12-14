@@ -64,6 +64,13 @@ export const routes: Routes = [
     children: [
       { path: '', redirectTo: 'info', pathMatch: 'full' },
       { path: 'info', component: InfoRefugio },
+      // Hija diferida con formulario: solo se descarga si alguien va a reservar.
+      {
+        path: 'reservar',
+        title: 'Reservar refugio',
+        loadComponent: () => import('./paginas/detalle-refugio/reservar/reservar'),
+        canDeactivate: [cambiosGuard],
+      },
     ],
   },
   {

@@ -166,6 +166,30 @@ describe('Rutas de Senderos', () => {
     expect(pagina.textContent).toContain('Capacidad: 12 personas · Con agua');
   });
 
+  it('«Reservar» en la lista de refugios abre la pestaña diferida de reserva', async () => {
+    const harness = await RouterTestingHarness.create();
+    await harness.navigateByUrl('/refugios');
+    await harness.fixture.whenStable();
+    harness.routeNativeElement?.querySelector<HTMLButtonElement>('app-tarjeta-refugio button')?.click();
+    await harness.fixture.whenStable();
+    expect(TestBed.inject(Router).url).toBe('/refugios/refugio-roca-alta/reservar');
+    expect(harness.routeNativeElement?.textContent).toContain('Reservar en Refugio Roca Alta');
+    expect(TestBed.inject(Title).getTitle()).toBe('Reservar refugio');
+  });
+
+  it('con cambios en la reserva, el guard genérico pregunta antes de salir', async () => {
+    const confirmar = vi.spyOn(window, 'confirm').mockReturnValue(false);
+    const harness = await RouterTestingHarness.create();
+    await harness.navigateByUrl('/refugios/refugio-roca-alta/reservar');
+    const input = harness.routeNativeElement!.querySelector('input') as HTMLInputElement;
+    input.value = 'Lucía';
+    input.dispatchEvent(new Event('input'));
+    await harness.navigateByUrl('/refugios/refugio-roca-alta/info');
+    expect(confirmar).toHaveBeenCalled();
+    expect(TestBed.inject(Router).url).toBe('/refugios/refugio-roca-alta/reservar');
+    confirmar.mockRestore();
+  });
+
   it('una URL desconocida muestra la 404', async () => {
     expect(await visitar('/no-existe')).toContain('Este sendero no existe');
   });

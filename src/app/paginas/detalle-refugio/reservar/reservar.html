@@ -1,0 +1,50 @@
+<h3>Reservar en {{ refugio().nombre }}</h3>
+<p>Capacidad máxima: {{ refugio().capacidad }} personas.</p>
+
+@if (enviada()) {
+  <p role="status" class="exito">¡Reserva enviada! El club te confirmará por correo.</p>
+}
+
+<form [formRoot]="reserva">
+  <label>
+    Nombre
+    <input [formField]="reserva.nombre" />
+  </label>
+  @if (reserva.nombre().touched() && reserva.nombre().invalid()) {
+    @for (e of reserva.nombre().errors(); track e.kind) {
+      <small class="error">{{ e.message }}</small>
+    }
+  }
+
+  <label>
+    Correo
+    <input type="email" [formField]="reserva.correo" />
+  </label>
+  @if (reserva.correo().touched() && reserva.correo().invalid()) {
+    @for (e of reserva.correo().errors(); track e.kind) {
+      <small class="error">{{ e.message }}</small>
+    }
+  }
+
+  <label>
+    Personas
+    <input type="number" [formField]="reserva.personas" />
+  </label>
+  @if (reserva.personas().touched() && reserva.personas().invalid()) {
+    @for (e of reserva.personas().errors(); track e.kind) {
+      <small class="error">{{ e.message }}</small>
+    }
+  }
+
+  <label>
+    Noches
+    <input type="number" [formField]="reserva.noches" />
+  </label>
+  @if (reserva.noches().touched() && reserva.noches().invalid()) {
+    @for (e of reserva.noches().errors(); track e.kind) {
+      <small class="error">{{ e.message }}</small>
+    }
+  }
+
+  <button type="submit">Enviar reserva</button>
+</form>

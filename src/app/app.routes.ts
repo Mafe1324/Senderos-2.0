@@ -14,6 +14,7 @@ import { betaGuard } from './guardas/beta-guard';
 import { Mapa3d } from './paginas/mapa3d/mapa3d';
 import { senderoResolver } from './resolvers/sendero-resolver';
 import { cambiosGuard } from './guardas/cambios-guard';
+import { ListaRefugios } from './paginas/lista-refugios/lista-refugios';
 import { PorRegion } from './paginas/por-region/por-region';
 
 export const routes: Routes = [
@@ -51,6 +52,7 @@ export const routes: Routes = [
     ],
   },
   { path: 'regiones/:region', component: PorRegion, title: 'Senderos por región' },
+  { path: 'refugios', component: ListaRefugios, title: 'Refugios de montaña' },
   {
     path: 'favoritos',
     component: MisFavoritos,

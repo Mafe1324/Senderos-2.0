@@ -1,0 +1,19 @@
+<h2>Refugios de montaña</h2>
+<nav aria-label="Filtrar refugios" class="filtros">
+  <a routerLink="/refugios">Todos</a>
+  <a routerLink="/refugios" [queryParams]="{ agua: 'si' }">Con agua</a>
+</nav>
+
+@if (refugios.cargando()) {
+  <p role="status">Cargando refugios…</p>
+} @else if (refugios.error()) {
+  <p role="alert">No pudimos cargar los refugios. Intenta de nuevo.</p>
+} @else {
+  <section class="rejilla">
+    @for (r of visibles(); track r.id) {
+      <app-tarjeta-refugio [refugio]="r" />
+    } @empty {
+      <p>No hay refugios con ese filtro.</p>
+    }
+  </section>
+}

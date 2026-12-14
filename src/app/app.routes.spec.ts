@@ -154,6 +154,12 @@ describe('Rutas de Senderos', () => {
     confirmar.mockRestore();
   });
 
+  it('/refugios muestra la lista de refugios', async () => {
+    const pagina = await abrir('/refugios');
+    expect(pagina.querySelectorAll('app-tarjeta-refugio').length).toBe(2);
+    expect(TestBed.inject(Title).getTitle()).toBe('Refugios de montaña');
+  });
+
   it('una URL desconocida muestra la 404', async () => {
     expect(await visitar('/no-existe')).toContain('Este sendero no existe');
   });

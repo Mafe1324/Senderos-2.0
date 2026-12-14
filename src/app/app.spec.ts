@@ -23,7 +23,7 @@ describe('App', () => {
     await fixture.whenStable();
     const html = fixture.nativeElement as HTMLElement;
     expect(html.querySelector('h1')?.textContent).toContain('Senderos');
-    expect(html.querySelectorAll('nav a').length).toBe(6);
+    expect(html.querySelectorAll('nav a').length).toBe(7);
   });
 
   it('en /guia solo se resalta el enlace de la guía', async () => {

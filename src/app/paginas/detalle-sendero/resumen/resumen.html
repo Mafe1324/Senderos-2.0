@@ -1,3 +1,23 @@
 @let s = sendero();
 <p>{{ s.descripcion }}</p>
 <p>{{ s.distanciaKm }} km · {{ s.desnivelM }} m de desnivel</p>
+
+<h3>Refugios cercanos</h3>
+@if (refugios.cargando()) {
+  <p role="status">Cargando refugios…</p>
+} @else if (refugios.error()) {
+  <p role="alert">No pudimos cargar los refugios. Intenta de nuevo.</p>
+} @else {
+  <ul class="refugios">
+    @for (r of cercanos(); track r.id) {
+      <li>
+        {{ r.nombre }} · {{ r.capacidad }} personas
+        @if (r.tieneAgua) {
+          · con agua
+        }
+      </li>
+    } @empty {
+      <li>Este sendero no tiene refugios.</li>
+    }
+  </ul>
+}

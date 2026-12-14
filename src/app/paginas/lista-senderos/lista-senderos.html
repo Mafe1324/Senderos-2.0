@@ -1,4 +1,7 @@
 <h2>Todos los senderos</h2>
+@if (aviso() === 'sin-favoritos') {
+  <p class="aviso" role="status">Guarda un sendero para ver tus favoritos.</p>
+}
 <nav aria-label="Filtrar por dificultad" class="filtros">
   <a routerLink="/senderos">Todas</a>
   @for (n of niveles; track n) {

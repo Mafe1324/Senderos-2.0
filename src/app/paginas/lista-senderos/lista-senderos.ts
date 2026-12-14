@@ -16,6 +16,8 @@ export class ListaSenderos {
   readonly dificultad = input<Dificultad>();
   // Llega desde ?orden=… ; se llama igual que la clave de la consulta.
   readonly orden = input<'nombre' | 'distancia'>();
+  // Llega desde ?aviso=… cuando el guard de favoritos redirige aquí.
+  readonly aviso = input<string>();
   protected readonly catalogo = inject(Catalogo);
   protected readonly favoritos = inject(Favoritos);
   protected readonly niveles: Dificultad[] = ['baja', 'media', 'alta'];

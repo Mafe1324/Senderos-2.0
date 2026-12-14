@@ -4,6 +4,7 @@ import { Router, provideRouter, withComponentInputBinding } from '@angular/route
 import { RouterTestingHarness } from '@angular/router/testing';
 import { routes } from './app.routes';
 import { Sesion } from './servicios/sesion';
+import { Favoritos } from './servicios/favoritos';
 
 // Navega como lo haría la persona y devuelve la página que aparece en el outlet.
 async function abrir(url: string): Promise<HTMLElement> {
@@ -98,7 +99,8 @@ describe('Rutas de Senderos', () => {
     expect(pagina.querySelectorAll('app-tarjeta-sendero').length).toBe(2);
   });
 
-  it('/favoritos muestra Mis favoritos', async () => {
+  it('/favoritos muestra Mis favoritos (con un favorito guardado)', async () => {
+    TestBed.inject(Favoritos).alternar('laguna-condor');
     expect(await visitar('/favoritos')).toContain('Mis favoritos');
   });
 

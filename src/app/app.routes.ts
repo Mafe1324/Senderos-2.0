@@ -9,6 +9,7 @@ import { DetalleSendero } from './paginas/detalle-sendero/detalle-sendero';
 import { Resumen } from './paginas/detalle-sendero/resumen/resumen';
 import { Login } from './paginas/login/login';
 import { sesionGuard } from './guardas/sesion-guard';
+import { favoritosGuard } from './guardas/favoritos-guard';
 import { PorRegion } from './paginas/por-region/por-region';
 
 export const routes: Routes = [
@@ -36,7 +37,12 @@ export const routes: Routes = [
     ],
   },
   { path: 'regiones/:region', component: PorRegion, title: 'Senderos por región' },
-  { path: 'favoritos', component: MisFavoritos, title: 'Mis favoritos' },
+  {
+    path: 'favoritos',
+    component: MisFavoritos,
+    title: 'Mis favoritos',
+    canActivate: [favoritosGuard],
+  },
   { path: 'acerca', component: Acerca, title: 'Acerca del club' },
   { path: 'guia', component: GuiaSeguridad, title: 'Guía de seguridad' },
   { path: 'login', component: Login, title: 'Acceso para guías' },

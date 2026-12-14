@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { Router, provideRouter } from '@angular/router';
 import { App } from './app';
 import { routes } from './app.routes';
 
@@ -22,7 +22,17 @@ describe('App', () => {
     await fixture.whenStable();
     const html = fixture.nativeElement as HTMLElement;
     expect(html.querySelector('h1')?.textContent).toContain('Senderos');
-    expect(html.querySelectorAll('nav a').length).toBe(4);
+    expect(html.querySelectorAll('nav a').length).toBe(5);
+  });
+
+  it('en /guia solo se resalta el enlace de la guía', async () => {
+    const fixture = TestBed.createComponent(App);
+    await TestBed.inject(Router).navigateByUrl('/guia');
+    await fixture.whenStable();
+    const activos = Array.from(
+      (fixture.nativeElement as HTMLElement).querySelectorAll('nav a.activo'),
+    ).map((a) => a.textContent?.trim());
+    expect(activos).toEqual(['Guía de seguridad']);
   });
 
   it('cuenta senderos y refugios en la cabecera', async () => {

@@ -1,17 +1,17 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { NoEncontrada } from './no-encontrada';
+import { RouterTestingHarness } from '@angular/router/testing';
+import { routes } from '../../app.routes';
 
 describe('NoEncontrada', () => {
-  it('explica el error y ofrece volver al inicio', async () => {
-    await TestBed.configureTestingModule({
-      imports: [NoEncontrada],
-      providers: [provideRouter([])],
-    }).compileComponents();
-    const fixture = TestBed.createComponent(NoEncontrada);
-    await fixture.whenStable();
-    const el = fixture.nativeElement as HTMLElement;
+  it('muestra la URL escrita y enlaces al inicio y a la guía', async () => {
+    TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
+    const harness = await RouterTestingHarness.create();
+    await harness.navigateByUrl('/xyz');
+    const el = harness.routeNativeElement as HTMLElement;
     expect(el.textContent).toContain('Este sendero no existe');
-    expect(el.querySelector('a')?.getAttribute('href')).toBe('/');
+    expect(el.querySelector('code')?.textContent).toBe('/xyz');
+    const enlaces = Array.from(el.querySelectorAll('a')).map((a) => a.getAttribute('href'));
+    expect(enlaces).toEqual(['/', '/guia']);
   });
 });

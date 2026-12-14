@@ -2,6 +2,7 @@
 <article class="tarjeta">
   <h3>{{ s.nombre }}</h3>
   <p>{{ s.region }} · {{ s.distanciaKm }} km</p>
+  <app-insignia-distancia [km]="s.distanciaKm" />
   @switch (s.dificultad) {
     @case ('baja') { <span class="chip baja">Baja</span> }
     @case ('media') { <span class="chip media">Media</span> }

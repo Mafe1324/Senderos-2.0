@@ -1,9 +1,10 @@
 import { Component, input, output } from '@angular/core';
 import { Sendero } from '../../modelos/sendero';
+import { InsigniaDistancia } from '../insignia-distancia/insignia-distancia';
 
 @Component({
   selector: 'app-tarjeta-sendero',
-  imports: [],
+  imports: [InsigniaDistancia],
   templateUrl: './tarjeta-sendero.html',
   styleUrl: './tarjeta-sendero.css',
 })

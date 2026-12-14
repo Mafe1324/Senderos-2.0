@@ -1,0 +1,18 @@
+.insignia {
+  border: 1px solid #cfd8d3;
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-size: 0.8rem;
+}
+
+.corta {
+  color: #1f6f3a;
+}
+
+.media {
+  color: #8a6100;
+}
+
+.larga {
+  color: #a3271f;
+}

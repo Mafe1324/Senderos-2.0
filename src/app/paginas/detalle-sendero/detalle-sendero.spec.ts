@@ -33,4 +33,15 @@ describe('DetalleSendero', () => {
     (fixture.nativeElement as HTMLElement).querySelector('button')?.click();
     expect(espia).toHaveBeenCalledWith(['/senderos'], { queryParams: { dificultad: 'alta' } });
   });
+
+  it('«Volver a la lista» navega con el orden por distancia', async () => {
+    const router = TestBed.inject(Router);
+    const espia = vi.spyOn(router, 'navigate').mockResolvedValue(true);
+    const fixture = TestBed.createComponent(DetalleSendero);
+    fixture.componentRef.setInput('id', 'canon-viento');
+    await fixture.whenStable();
+    const botones = (fixture.nativeElement as HTMLElement).querySelectorAll('button');
+    botones[1].click();
+    expect(espia).toHaveBeenCalledWith(['/senderos'], { queryParams: { orden: 'distancia' } });
+  });
 });

@@ -40,6 +40,19 @@ describe('Rutas de Senderos', () => {
     expect(pagina.querySelectorAll('app-tarjeta-sendero').length).toBe(1);
   });
 
+  it('/senderos?orden=distancia pone primero la Cascada Escondida', async () => {
+    const pagina = await abrir('/senderos?orden=distancia');
+    expect(pagina.querySelector('app-tarjeta-sendero h3')?.textContent).toContain(
+      'Cascada Escondida',
+    );
+  });
+
+  it('el enlace de orden conserva la dificultad de la URL', async () => {
+    const pagina = await abrir('/senderos?dificultad=media');
+    const enlace = pagina.querySelector('nav[aria-label="Ordenar"] a:last-child');
+    expect(enlace?.getAttribute('href')).toBe('/senderos?dificultad=media&orden=distancia');
+  });
+
   it('/regiones/valle-verde muestra 2 tarjetas', async () => {
     const pagina = await abrir('/regiones/valle-verde');
     expect(pagina.querySelectorAll('app-tarjeta-sendero').length).toBe(2);

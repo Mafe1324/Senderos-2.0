@@ -3,6 +3,7 @@
   <p>{{ s.descripcion }}</p>
   <p>{{ s.distanciaKm }} km · {{ s.desnivelM }} m de desnivel</p>
   <button type="button" (click)="volver()">Ver senderos parecidos</button>
+  <button type="button" (click)="volverALista()">Volver a la lista</button>
 } @else {
   <p>No encontramos el sendero «{{ id() }}».</p>
 }

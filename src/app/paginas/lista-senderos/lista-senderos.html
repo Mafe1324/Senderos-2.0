@@ -5,6 +5,13 @@
     <a routerLink="/senderos" [queryParams]="{ dificultad: n }">{{ n }}</a>
   }
 </nav>
+<nav aria-label="Ordenar" class="filtros orden">
+  <!-- merge conserva la dificultad que ya esté en la URL -->
+  <a routerLink="/senderos" [queryParams]="{ orden: 'nombre' }" queryParamsHandling="merge">A–Z</a>
+  <a routerLink="/senderos" [queryParams]="{ orden: 'distancia' }" queryParamsHandling="merge">
+    Más cortos primero
+  </a>
+</nav>
 <section class="rejilla">
   @for (s of visibles(); track s.id) {
     <app-tarjeta-sendero

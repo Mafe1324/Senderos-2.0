@@ -14,12 +14,23 @@ import { Favoritos } from '../../servicios/favoritos';
 export class ListaSenderos {
   // Llega desde ?dificultad=… ; sin consulta vale undefined.
   readonly dificultad = input<Dificultad>();
+  // Llega desde ?orden=… ; se llama igual que la clave de la consulta.
+  readonly orden = input<'nombre' | 'distancia'>();
   protected readonly catalogo = inject(Catalogo);
   protected readonly favoritos = inject(Favoritos);
   protected readonly niveles: Dificultad[] = ['baja', 'media', 'alta'];
 
   protected readonly visibles = computed(() => {
     const nivel = this.dificultad();
-    return nivel ? this.catalogo.porDificultad(nivel) : this.catalogo.todos();
+    const lista = nivel ? this.catalogo.porDificultad(nivel) : this.catalogo.todos();
+    // Se copia con [...lista] antes de sort: sort cambia el arreglo original.
+    switch (this.orden()) {
+      case 'distancia':
+        return [...lista].sort((a, b) => a.distanciaKm - b.distanciaKm);
+      case 'nombre':
+        return [...lista].sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
+      default:
+        return lista;
+    }
   });
 }

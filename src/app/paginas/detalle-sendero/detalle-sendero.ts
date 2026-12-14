@@ -20,4 +20,8 @@ export class DetalleSendero {
     const dificultad = this.sendero()?.dificultad;
     this.router.navigate(['/senderos'], { queryParams: { dificultad } });
   }
+
+  protected volverALista(): void {
+    this.router.navigate(['/senderos'], { queryParams: { orden: 'distancia' } });
+  }
 }

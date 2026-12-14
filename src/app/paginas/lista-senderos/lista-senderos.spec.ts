@@ -1,6 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { ListaSenderos } from './lista-senderos';
+import { Catalogo } from '../../servicios/catalogo';
 
 describe('ListaSenderos', () => {
   beforeEach(async () => {
@@ -26,11 +27,36 @@ describe('ListaSenderos', () => {
     expect(el.textContent).toContain('Cañón del Viento');
   });
 
+  it('ordena por nombre de la A a la Z', async () => {
+    const fixture = TestBed.createComponent(ListaSenderos);
+    fixture.componentRef.setInput('orden', 'nombre');
+    await fixture.whenStable();
+    const nombres = Array.from(
+      (fixture.nativeElement as HTMLElement).querySelectorAll('h3'),
+    ).map((h) => h.textContent?.trim());
+    expect(nombres).toEqual([
+      'Cañón del Viento',
+      'Cascada Escondida',
+      'Laguna del Cóndor',
+      'Mirador de la Niebla',
+    ]);
+  });
+
+  it('ordenar no cambia la lista original del catálogo', async () => {
+    const fixture = TestBed.createComponent(ListaSenderos);
+    fixture.componentRef.setInput('orden', 'distancia');
+    await fixture.whenStable();
+    const catalogo = TestBed.inject(Catalogo);
+    expect(catalogo.todos()[0].id).toBe('laguna-condor');
+  });
+
   it('los filtros son enlaces con ?dificultad', async () => {
     const fixture = TestBed.createComponent(ListaSenderos);
     await fixture.whenStable();
     const hrefs = Array.from(
-      (fixture.nativeElement as HTMLElement).querySelectorAll('.filtros a'),
+      (fixture.nativeElement as HTMLElement).querySelectorAll(
+        'nav[aria-label="Filtrar por dificultad"] a',
+      ),
     ).map((a) => a.getAttribute('href'));
     expect(hrefs).toEqual([
       '/senderos',

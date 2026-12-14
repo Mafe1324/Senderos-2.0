@@ -4,6 +4,7 @@ import { TarjetaRefugio } from '../../componentes/tarjeta-refugio/tarjeta-refugi
 import { REFUGIOS } from '../../datos/refugios';
 import { Catalogo } from '../../servicios/catalogo';
 import { Favoritos } from '../../servicios/favoritos';
+import { Mochila } from '../../servicios/mochila';
 
 @Component({
   imports: [TarjetaSendero, TarjetaRefugio],
@@ -14,6 +15,7 @@ import { Favoritos } from '../../servicios/favoritos';
 export class Inicio {
   protected readonly catalogo = inject(Catalogo);
   protected readonly favoritos = inject(Favoritos);
+  protected readonly mochila = inject(Mochila);
   protected readonly refugios = REFUGIOS;
   protected readonly reservas = signal(0);
 

@@ -12,6 +12,25 @@
   }
 </section>
 
+<h2>Mi mochila</h2>
+<p class="faltan">Te faltan {{ mochila.faltan() }} objetos</p>
+<button type="button" (click)="mochila.agregar('Agua')">+ Agua</button>
+<button type="button" (click)="mochila.agregar('Linterna')">+ Linterna</button>
+<ul class="mochila">
+  @for (o of mochila.lista(); track o.nombre) {
+    <li>
+      {{ o.nombre }}
+      @if (o.listo) {
+        <span>✔ listo</span>
+      } @else {
+        <button type="button" (click)="mochila.marcar(o.nombre)">Marcar listo</button>
+      }
+    </li>
+  } @empty {
+    <li>La mochila está vacía.</li>
+  }
+</ul>
+
 <h2>Refugios</h2>
 <p>Reservas pedidas: {{ reservas() }}</p>
 <section class="rejilla">

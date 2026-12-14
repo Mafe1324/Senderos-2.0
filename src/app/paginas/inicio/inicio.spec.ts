@@ -26,6 +26,19 @@ describe('Inicio', () => {
     expect(el.textContent).toContain('Reservas pedidas: 1');
   });
 
+  it('muestra cuántos objetos faltan en la mochila', async () => {
+    const el = fixture.nativeElement as HTMLElement;
+    const botones = Array.from(el.querySelectorAll('button'));
+    botones.find((b) => b.textContent?.includes('+ Agua'))?.click();
+    botones.find((b) => b.textContent?.includes('+ Linterna'))?.click();
+    await fixture.whenStable();
+    expect(el.querySelector('.faltan')?.textContent).toContain('Te faltan 2 objetos');
+
+    el.querySelector<HTMLButtonElement>('.mochila button')?.click();
+    await fixture.whenStable();
+    expect(el.querySelector('.faltan')?.textContent).toContain('Te faltan 1 objetos');
+  });
+
   it('cuenta los favoritos al pulsar «Guardar»', async () => {
     const el = fixture.nativeElement as HTMLElement;
     el.querySelector('button')?.click();

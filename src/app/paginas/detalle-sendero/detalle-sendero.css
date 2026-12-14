@@ -1,0 +1,15 @@
+.pestanas {
+  display: flex;
+  gap: 0.5rem;
+  border-bottom: 1px solid #cfd8d3;
+  margin-bottom: 1rem;
+}
+
+.pestanas a {
+  padding: 0.25rem 0.75rem;
+}
+
+.activa {
+  border-bottom: 3px solid #1f6f3a;
+  font-weight: bold;
+}

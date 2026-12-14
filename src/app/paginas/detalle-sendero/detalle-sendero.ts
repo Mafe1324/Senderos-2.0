@@ -1,10 +1,10 @@
 import { Component, computed, inject, input } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { Catalogo } from '../../servicios/catalogo';
 
 @Component({
   selector: 'app-detalle-sendero',
-  imports: [],
+  imports: [RouterLink, RouterLinkActive, RouterOutlet],
   templateUrl: './detalle-sendero.html',
   styleUrl: './detalle-sendero.css',
 })

@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { provideRouter, withComponentInputBinding } from '@angular/router';
+import { Router, provideRouter, withComponentInputBinding } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { routes } from './app.routes';
 
@@ -29,6 +29,22 @@ describe('Rutas de Senderos', () => {
   it('abre el detalle con el :id de la URL', async () => {
     const pagina = await abrir('/senderos/canon-viento');
     expect(pagina.querySelector('h2')?.textContent).toContain('Cañón del Viento');
+  });
+
+  it('elige la pestaña Resumen por defecto', async () => {
+    const pagina = await abrir('/senderos/canon-viento');
+    expect(TestBed.inject(Router).url).toBe('/senderos/canon-viento/resumen');
+    expect(pagina.textContent).toContain('paredes rojizas');
+  });
+
+  it('carga las opiniones de forma diferida', async () => {
+    expect(await visitar('/senderos/canon-viento/opiniones')).toContain(
+      'Opiniones sobre «canon-viento»',
+    );
+  });
+
+  it('/admin carga el panel de guías de forma diferida', async () => {
+    expect(await visitar('/admin')).toContain('Panel de guías');
   });
 
   it('un :id desconocido avisa sin romper la página', async () => {

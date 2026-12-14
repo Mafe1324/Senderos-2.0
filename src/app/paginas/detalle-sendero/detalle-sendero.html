@@ -1,9 +1,16 @@
 @if (sendero(); as s) {
   <h2>{{ s.nombre }}</h2>
-  <p>{{ s.descripcion }}</p>
-  <p>{{ s.distanciaKm }} km · {{ s.desnivelM }} m de desnivel</p>
-  <button type="button" (click)="volver()">Ver senderos parecidos</button>
-  <button type="button" (click)="volverALista()">Volver a la lista</button>
+  <nav class="pestanas" aria-label="Secciones del sendero">
+    <!-- Sin barra inicial: relativo al detalle actual -->
+    <a routerLink="resumen" routerLinkActive="activa">Resumen</a>
+    <a routerLink="opiniones" routerLinkActive="activa">Opiniones</a>
+  </nav>
+  <!-- Segundo outlet: aquí aparece la pestaña activa -->
+  <router-outlet />
+  <p>
+    <button type="button" (click)="volver()">Ver senderos parecidos</button>
+    <button type="button" (click)="volverALista()">Volver a la lista</button>
+  </p>
 } @else {
   <p>No encontramos el sendero «{{ id() }}».</p>
 }

@@ -1,0 +1,6 @@
+<h3>Opiniones sobre «{{ id() }}»</h3>
+<ul>
+  @for (o of opiniones; track $index) {
+    <li><b>{{ o.autor }}:</b> {{ o.texto }}</li>
+  }
+</ul>

@@ -14,7 +14,6 @@ import { betaGuard } from './guardas/beta-guard';
 import { Mapa3d } from './paginas/mapa3d/mapa3d';
 import { senderoResolver } from './resolvers/sendero-resolver';
 import { cambiosGuard } from './guardas/cambios-guard';
-import { Contacto } from './paginas/contacto/contacto';
 import { PorRegion } from './paginas/por-region/por-region';
 
 export const routes: Routes = [
@@ -62,7 +61,8 @@ export const routes: Routes = [
   { path: 'guia', component: GuiaSeguridad, title: 'Guía de seguridad' },
   {
     path: 'contacto',
-    component: Contacto,
+    // Diferida: así Signal Forms sale del paquete inicial (solo lo usan Planear y Contacto).
+    loadComponent: () => import('./paginas/contacto/contacto').then((m) => m.Contacto),
     title: 'Contacto del club',
     canDeactivate: [cambiosGuard], // el mismo guard genérico que Planear
   },
